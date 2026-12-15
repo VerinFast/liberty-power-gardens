@@ -1,0 +1,67 @@
+<svg viewBox="0 0 520 320" role="img" aria-labelledby="art20-title" xmlns="http://www.w3.org/2000/svg" font-family="DM Sans, sans-serif">
+  <title id="art20-title">Illustration of a single 20-foot container unit with rooftop solar, set in a garden</title>
+  <defs>
+    <pattern id="ribs20" width="14" height="10" patternUnits="userSpaceOnUse">
+      <rect width="14" height="10" fill="#5a9485"/>
+      <rect width="3" height="10" fill="#4d8273"/>
+    </pattern>
+    <linearGradient id="panel20" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3a4f57"/>
+      <stop offset="1" stop-color="#22313a"/>
+    </linearGradient>
+  </defs>
+
+  <!-- ground -->
+  <ellipse cx="260" cy="262" rx="240" ry="22" fill="#7FB2A5" opacity="0.25"/>
+
+  <!-- solar -->
+  <g>
+    <polygon points="130,118 190,118 200,96 140,96" fill="url(#panel20)" stroke="#7FB2A5" stroke-width="1"/>
+    <polygon points="200,118 260,118 270,96 210,96" fill="url(#panel20)" stroke="#7FB2A5" stroke-width="1"/>
+    <polygon points="270,118 330,118 340,96 280,96" fill="url(#panel20)" stroke="#7FB2A5" stroke-width="1"/>
+    <polygon points="340,118 390,118 400,96 350,96" fill="url(#panel20)" stroke="#7FB2A5" stroke-width="1"/>
+  </g>
+
+  <!-- container -->
+  <rect x="120" y="120" width="280" height="130" rx="4" fill="url(#ribs20)"/>
+  <rect x="120" y="120" width="280" height="8" fill="#3d7a6b"/>
+  <rect x="120" y="244" width="280" height="6" fill="#3d7a6b"/>
+  <!-- door -->
+  <rect x="352" y="146" width="38" height="98" rx="2" fill="#3d7a6b"/>
+  <rect x="368" y="150" width="2" height="90" fill="#2f6356"/>
+  <!-- vent + flame -->
+  <rect x="150" y="70" width="8" height="50" fill="#a5afa6"/>
+  <path d="M154 46 C146 58 148 66 154 70 C160 66 162 58 154 46 Z" fill="#f9e15e"/>
+  <!-- label plate -->
+  <rect x="150" y="168" width="150" height="40" rx="6" fill="#ffffff" opacity="0.92"/>
+  <text x="225" y="186" text-anchor="middle" font-size="13" font-weight="700" fill="#1a1a1a">LIBERTY POWER</text>
+  <text x="225" y="201" text-anchor="middle" font-size="11" font-weight="600" fill="#5a9485">GARDEN · 20′</text>
+
+  <!-- garden -->
+  <g fill="#7FB2A5">
+    <ellipse cx="96" cy="250" rx="34" ry="14"/>
+    <ellipse cx="430" cy="252" rx="40" ry="14"/>
+  </g>
+  <g fill="#5a9485">
+    <path d="M84 246 q4 -26 10 -30 q-2 18 -4 30 Z"/>
+    <path d="M98 246 q8 -20 18 -22 q-8 12 -12 22 Z"/>
+    <path d="M420 248 q2 -28 10 -32 q0 20 -4 32 Z"/>
+    <path d="M436 248 q8 -22 18 -24 q-6 14 -10 24 Z"/>
+  </g>
+
+  <!-- in / out callouts -->
+  <g font-size="13" font-weight="600" fill="#ffffff">
+    <text x="20" y="160">🍎 Food</text>
+    <text x="20" y="178">waste in</text>
+    <path d="M86 186 L112 186" stroke="#f9e15e" stroke-width="2.5" marker-end="url(#arrow20)"/>
+    <text x="420" y="40" text-anchor="middle">⚡ Power + heat</text>
+    <text x="470" y="150" text-anchor="middle">💧 Water</text>
+    <text x="470" y="296" text-anchor="middle">🌱 Soil</text>
+  </g>
+  <defs>
+    <marker id="arrow20" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#f9e15e"/>
+    </marker>
+  </defs>
+  <text x="260" y="296" text-anchor="middle" font-size="12" fill="#a5afa6">One 20-ft ISO container · ~160 sq ft</text>
+</svg>

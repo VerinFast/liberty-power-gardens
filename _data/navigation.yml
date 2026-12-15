@@ -1,0 +1,38 @@
+# Drives the Units / Solutions menus in _includes/site-nav.html and the
+# cross-links at the bottom of every unit and solution page.
+
+units:
+  - title: "20' Garden"
+    url: /units/20ft/
+    icon: "🌱"
+    blurb: One 20' container for one building. Roughly 500 lbs of food waste a day.
+  - title: "40' Garden"
+    url: /units/40ft/
+    icon: "🌿"
+    blurb: One 40' container for a campus or a block. Roughly 1,000 lbs of food waste a day.
+  - title: "2 × 40' Garden"
+    url: /units/2x40ft/
+    icon: "⚡"
+    blurb: A matched pair for a whole neighborhood. Roughly a ton of food waste a day.
+  - title: Growth Unit
+    url: /units/growth/
+    icon: "🥬"
+    blurb: Three 40' containers around 1,600 sq ft of climate-controlled grow space.
+
+solutions:
+  - title: Waste Diversion
+    url: /solutions/waste-diversion/
+    icon: "♻️"
+    blurb: Keep food waste out of the landfill and off the road.
+  - title: Distributed Power
+    url: /solutions/distributed-power/
+    icon: "⚡"
+    blurb: Off-grid power and heat, made where it's used.
+  - title: Food Security & Sustainability
+    url: /solutions/food-security/
+    icon: "🌿"
+    blurb: Soil and fertilizer for the gardens and farms next door.
+  - title: Water Security & Sustainability
+    url: /solutions/water-security/
+    icon: "💧"
+    blurb: Put the water in food waste back to work.

@@ -1,0 +1,141 @@
+---
+# Front matter tells Jekyll to compile this file. Dropdown + mobile sub-menu
+# styles for _includes/site-nav.html; the base .nav styles stay inline in each
+# layout.
+---
+
+$teal: #7FB2A5;
+$dark: #1a1a1a;
+$gray: #a5afa6;
+
+.nav-dropdown {
+  position: relative;
+
+  // Invisible bridge so the menu doesn't close while the pointer crosses the gap.
+  &::after {
+    content: '';
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    height: 0.9rem;
+  }
+}
+
+.nav-dropdown-toggle {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: $dark;
+  opacity: 0.7;
+  padding: 0;
+  transition: opacity 0.2s;
+
+  &::after {
+    content: '';
+    display: inline-block;
+    width: 0.35em;
+    height: 0.35em;
+    margin-left: 0.4em;
+    border-right: 1.5px solid currentColor;
+    border-bottom: 1.5px solid currentColor;
+    transform: translateY(-0.2em) rotate(45deg);
+  }
+
+  &:hover,
+  &:focus-visible { opacity: 1; }
+}
+
+.nav-dropdown-menu {
+  position: absolute;
+  top: calc(100% + 0.9rem);
+  left: 50%;
+  width: 320px;
+  padding: 0.5rem;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.12);
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  opacity: 0;
+  visibility: hidden;
+  transform: translate(-50%, -6px);
+  transition: opacity 0.18s ease, transform 0.18s ease, visibility 0.18s;
+  z-index: 150;
+
+  a {
+    display: flex;
+    gap: 0.75rem;
+    align-items: flex-start;
+    padding: 0.7rem 0.8rem;
+    border-radius: 8px;
+    text-decoration: none;
+    color: $dark;
+    opacity: 1 !important;
+
+    &:hover,
+    &:focus-visible { background: rgba($teal, 0.12); }
+  }
+
+  strong {
+    display: block;
+    font-size: 0.9rem;
+    font-weight: 700;
+  }
+
+  small {
+    display: block;
+    font-size: 0.78rem;
+    color: #666;
+    line-height: 1.4;
+    margin-top: 0.1rem;
+  }
+}
+
+.nav-dropdown-icon {
+  font-size: 1.2rem;
+  line-height: 1.3;
+}
+
+.nav-dropdown:hover .nav-dropdown-menu,
+.nav-dropdown:focus-within .nav-dropdown-menu,
+.nav-dropdown.open .nav-dropdown-menu {
+  opacity: 1;
+  visibility: visible;
+  transform: translate(-50%, 0);
+}
+
+// Tighter spacing once Units/Solutions push the link count up.
+@media (max-width: 1100px) {
+  .nav-links { gap: 1.1rem !important; }
+}
+
+// The overlay is display:block (opacity 0) at mobile widths even while the
+// menu is closed; without this it swallows every tap on the page.
+.mobile-overlay:not(.active) {
+  pointer-events: none;
+}
+
+// Mobile slide-out: grouped sub-links.
+.mobile-menu {
+  overflow-y: auto;
+}
+
+.mobile-menu-heading {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: $gray;
+  margin: 1.1rem 0 0.2rem;
+}
+
+.mobile-menu a.mobile-menu-sub {
+  font-size: 1rem;
+  font-weight: 500;
+  padding: 0.55rem 0 0.55rem 0.9rem;
+  border-left: 2px solid rgba($teal, 0.5);
+  border-bottom: none;
+}
