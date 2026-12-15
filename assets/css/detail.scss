@@ -264,6 +264,9 @@ h1, h2 { font-family: 'DM Serif Display', serif; font-weight: 400; }
 
 .feature-flame { border-left-color: $flame; }
 
+// Inline links in body copy.
+.feature a, .prose a, .section-intro a { color: $teal-dark; font-weight: 600; }
+
 // Two-container explainer on the 40'+40' page.
 .container-pair {
   display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem;
@@ -359,7 +362,7 @@ h1, h2 { font-family: 'DM Serif Display', serif; font-weight: 400; }
 .crosslinks { padding: 5rem 2rem; background: $light; }
 
 .link-grid {
-  display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 300px)); gap: 1.25rem;
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 260px)); gap: 1.25rem;
   justify-content: center;
 }
 

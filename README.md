@@ -58,8 +58,10 @@ Output goes to `_site/` (gitignored).
 ├── blog.html                  # Blog listing page (uses layout: blog)
 ├── 404.html                   # Error page
 ├── units/                     # One page per unit configuration (layout: detail)
-│   ├── 20ft.html              #   /units/20ft/   — 20' Garden
-│   └── 2x40ft.html            #   /units/2x40ft/ — 40' + 40' Garden
+│   ├── 20ft.html              #   /units/20ft/   — 1 × 20' Garden
+│   ├── 40ft.html              #   /units/40ft/   — 1 × 40' Garden
+│   ├── 2x40ft.html            #   /units/2x40ft/ — 2 × 40' Garden
+│   └── growth.html            #   /units/growth/ — Growth Unit (3 × 40' around a grow space)
 ├── solutions/                 # One page per value proposition (layout: detail)
 │   ├── waste-diversion.html
 │   ├── distributed-power.html
@@ -94,6 +96,7 @@ Each page is an HTML file with front matter driving the hero (`eyebrow`, `headli
 
 Content rules for these pages:
 
+- Products: **1 × 20'** (~500 lbs/day), **1 × 40'** (~1,000 lbs/day), **2 × 40'** (~1 ton/day), plus the **Growth Unit** (three 40' containers in a square around 1,600 sq ft of climate-controlled, artificially lit grow space; passive cooling capable).
 - Performance numbers are **preliminary design targets** and must be labeled that way.
 - Units are **off-grid**: energy is used on-site; never claim grid export.
 - Water is **irrigation-grade as standard**; drinking-quality only with the filtration add-on.

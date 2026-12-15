@@ -715,9 +715,9 @@
 
     .unit-grid {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 1.5rem;
-      max-width: 1000px;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.25rem;
+      max-width: 1440px;
       margin: 0 auto;
     }
 
@@ -733,7 +733,7 @@
     }
     .unit-card:hover { transform: translateY(-3px); box-shadow: 0 8px 28px rgba(0,0,0,0.08); }
     .unit-icon { display: block; font-size: 2.2rem; margin-bottom: 0.75rem; }
-    .unit-card h3 { font-family: 'DM Serif Display', serif; font-weight: 400; font-size: 1.8rem; margin-bottom: 0.4rem; }
+    .unit-card h3 { font-family: 'DM Serif Display', serif; font-weight: 400; font-size: 1.6rem; margin-bottom: 0.4rem; }
     .unit-card p { color: #555; font-size: 1.05rem; }
 
     /* Approach */
@@ -983,6 +983,9 @@
       .contact-form input,
       .contact-form textarea { font-size: 1.1rem; }
     }
+    @media (max-width: 1100px) {
+      .unit-grid { grid-template-columns: 1fr 1fr; max-width: 900px; }
+    }
     @media (max-width: 768px) {
       .hero h1 { font-size: 2.4rem; }
       .hero-name { font-size: 0.85rem; }
@@ -992,7 +995,7 @@
       .stat .number { font-size: 2.6rem; }
       .stat { padding: 2rem 1.25rem; }
       .cards { grid-template-columns: 1fr; }
-      .unit-grid { grid-template-columns: 1fr; }
+      .unit-grid { grid-template-columns: 1fr; max-width: 440px; }
       .approach p { font-size: 1.05rem; }
       .blog-grid { grid-template-columns: 1fr; max-width: 400px; }
       .contact-row { grid-template-columns: 1fr; }
@@ -1210,7 +1213,7 @@
   <section class="units fade-section" id="units">
     <div class="container">
       <h2>Choose Your Configuration</h2>
-      <p class="subtitle">Containerized, modular, and installed on-site, sized to a single building or a whole neighborhood.</p>
+      <p class="subtitle">Containerized, modular, and installed on-site, sized from a single building to a whole neighborhood. Add a Growth Unit to grow food on the same site.</p>
       <div class="unit-grid">
         {% for unit in site.data.navigation.units %}
         <a class="unit-card" href="{{ unit.url | relative_url }}">

@@ -5,11 +5,19 @@ units:
   - title: "20' Garden"
     url: /units/20ft/
     icon: "🌱"
-    blurb: One container, one building. Roughly 300 lbs of food waste a day, processed where it's made.
-  - title: "40' + 40' Garden"
+    blurb: One 20' container for one building. Roughly 500 lbs of food waste a day.
+  - title: "40' Garden"
+    url: /units/40ft/
+    icon: "🌿"
+    blurb: One 40' container for a campus or a block. Roughly 1,000 lbs of food waste a day.
+  - title: "2 × 40' Garden"
     url: /units/2x40ft/
     icon: "⚡"
-    blurb: A matched pair for a neighborhood or campus. Roughly a ton of food waste a day.
+    blurb: A matched pair for a whole neighborhood. Roughly a ton of food waste a day.
+  - title: Growth Unit
+    url: /units/growth/
+    icon: "🥬"
+    blurb: Three 40' containers around 1,600 sq ft of climate-controlled grow space.
 
 solutions:
   - title: Waste Diversion

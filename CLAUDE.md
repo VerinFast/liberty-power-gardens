@@ -34,4 +34,4 @@ bundle exec jekyll build      # Build static site to _site/
 - Units are **off-grid**: power and heat are used on-site. Never claim grid export.
 - Water is **irrigation-grade as standard**; drinking-quality only with the filtration add-on.
 - Keep digester internals generic (patent pending) and don't name equipment vendors.
-- Unit configurations are **20'** and **40' + 40'** (two containers, one system); there is no standalone 40'.
+- Products: **1 × 20'** (~500 lbs/day), **1 × 40'** (~1,000 lbs/day, all-in-one), **2 × 40'** (~1 ton/day; one digestion + one processing container), plus the **Growth Unit** (three 40' containers in a square around 1,600 sq ft of climate-controlled, artificially lit grow space; passive cooling capable).
