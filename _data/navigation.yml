@@ -1,0 +1,30 @@
+# Drives the Units / Solutions menus in _includes/site-nav.html and the
+# cross-links at the bottom of every unit and solution page.
+
+units:
+  - title: "20' Garden"
+    url: /units/20ft/
+    icon: "🌱"
+    blurb: One container, one building. Roughly 300 lbs of food waste a day, processed where it's made.
+  - title: "40' + 40' Garden"
+    url: /units/2x40ft/
+    icon: "⚡"
+    blurb: A matched pair for a neighborhood or campus. Roughly a ton of food waste a day.
+
+solutions:
+  - title: Waste Diversion
+    url: /solutions/waste-diversion/
+    icon: "♻️"
+    blurb: Keep food waste out of the landfill and off the road.
+  - title: Distributed Power
+    url: /solutions/distributed-power/
+    icon: "⚡"
+    blurb: Off-grid power and heat, made where it's used.
+  - title: Food Security & Sustainability
+    url: /solutions/food-security/
+    icon: "🌿"
+    blurb: Soil and fertilizer for the gardens and farms next door.
+  - title: Water Security & Sustainability
+    url: /solutions/water-security/
+    icon: "💧"
+    blurb: Put the water in food waste back to work.

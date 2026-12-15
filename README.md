@@ -57,13 +57,30 @@ Output goes to `_site/` (gitignored).
 ├── index.html                 # Landing page (uses layout: landing)
 ├── blog.html                  # Blog listing page (uses layout: blog)
 ├── 404.html                   # Error page
+├── units/                     # One page per unit configuration (layout: detail)
+│   ├── 20ft.html              #   /units/20ft/   — 20' Garden
+│   └── 2x40ft.html            #   /units/2x40ft/ — 40' + 40' Garden
+├── solutions/                 # One page per value proposition (layout: detail)
+│   ├── waste-diversion.html
+│   ├── distributed-power.html
+│   ├── food-security.html
+│   └── water-security.html
 ├── _config.yml                # Jekyll site configuration
+├── _data/
+│   └── navigation.yml         # Units + Solutions menus and cross-link cards
+├── _includes/
+│   ├── site-nav.html          # Shared nav + mobile menu (every layout)
+│   └── art-*.html             # Inline SVG unit illustrations
 ├── _layouts/
 │   ├── landing.html           # Main landing page with all sections
+│   ├── detail.html            # Unit + solution pages
 │   ├── blog.html              # Blog archive/listing page
 │   └── post.html              # Individual blog post template
 ├── _posts/                    # Blog posts (Markdown with YAML frontmatter)
 ├── assets/
+│   ├── css/
+│   │   ├── site-nav.scss      # Nav dropdown + mobile sub-menu styles
+│   │   └── detail.scss        # Styles for layout: detail
 │   └── images/
 │       ├── lpg-logo.svg       # Torch logo
 │       └── *.mp4              # Hero background video
@@ -71,19 +88,31 @@ Output goes to `_site/` (gitignored).
 └── CLAUDE.md                  # Claude Code guidance
 ```
 
+## Unit and Solution Pages
+
+Each page is an HTML file with front matter driving the hero (`eyebrow`, `headline`, `lede`, `hero_art` or `hero_icon`), the key-figure tiles (`figures`, `figures_note`), the closing call to action (`cta_heading`, `cta_text`), and a reading list (`related_posts`, a list of blog post slugs — future-dated posts appear once published). The body is the page's own sections. Cross-links and the nav menus come from `_data/navigation.yml`; add a page there to list it everywhere.
+
+Content rules for these pages:
+
+- Performance numbers are **preliminary design targets** and must be labeled that way.
+- Units are **off-grid**: energy is used on-site; never claim grid export.
+- Water is **irrigation-grade as standard**; drinking-quality only with the filtration add-on.
+- Keep digester internals generic (patent pending) and don't name equipment vendors.
+
 ## Landing Page Sections
 
 The landing page (`_layouts/landing.html`) is a single self-contained file with embedded CSS and includes:
 
-1. **Fixed nav** with logo, section jump links, and mobile hamburger menu
+1. **Fixed nav** (`_includes/site-nav.html`) with logo, section jump links, Units/Solutions dropdowns, and mobile hamburger menu
 2. **Hero** with looping video background, animated gradient overlays, and brand name
 3. **Impact stats** — 4-column dark section with key metrics
 4. **How It Works** — animated SVG process flow diagram (food waste → energy/soil/water) with flowing particle effects
-5. **What We Deliver** — 4 value proposition cards
-6. **Our Approach** — differentiator section
-7. **Blog preview** — 3 most recent posts pulled dynamically via Liquid
-8. **Contact form** — name, email, subject, message
-9. **Footer**
+5. **What We Deliver** — value proposition cards linking to the solution pages
+6. **Choose Your Configuration** — cards linking to the unit pages
+7. **Our Approach** — differentiator section
+8. **Blog preview** — 3 most recent posts pulled dynamically via Liquid
+9. **Contact form** — name, email, subject, message
+10. **Footer**
 
 ## Blog
 

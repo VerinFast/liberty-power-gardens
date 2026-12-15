@@ -682,6 +682,60 @@
       line-height: 1.6;
     }
 
+    .card-link {
+      display: inline-block;
+      margin-top: 0.9rem;
+      color: var(--teal-dark);
+      font-weight: 600;
+      font-size: 0.95rem;
+      text-decoration: none;
+    }
+    .card-link:hover { text-decoration: underline; }
+
+    /* Unit configurations */
+    .units {
+      padding: 5rem 2rem;
+      background: var(--white);
+    }
+
+    .units h2 {
+      text-align: center;
+      font-size: 2.2rem;
+      font-weight: 400;
+      letter-spacing: -0.01em;
+      margin-bottom: 1rem;
+    }
+
+    .units .subtitle {
+      text-align: center;
+      color: #666;
+      font-size: 1.05rem;
+      margin-bottom: 3rem;
+    }
+
+    .unit-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    .unit-card {
+      display: block;
+      text-decoration: none;
+      color: var(--dark);
+      border-radius: 18px;
+      padding: 2.5rem 2rem;
+      background: linear-gradient(145deg, rgba(127,178,165,0.18), rgba(249,225,94,0.14));
+      border: 1px solid rgba(127,178,165,0.35);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .unit-card:hover { transform: translateY(-3px); box-shadow: 0 8px 28px rgba(0,0,0,0.08); }
+    .unit-icon { display: block; font-size: 2.2rem; margin-bottom: 0.75rem; }
+    .unit-card h3 { font-family: 'DM Serif Display', serif; font-weight: 400; font-size: 1.8rem; margin-bottom: 0.4rem; }
+    .unit-card p { color: #555; font-size: 1.05rem; }
+
     /* Approach */
     .approach {
       background: var(--dark);
@@ -915,6 +969,8 @@
       .approach h2 { font-size: 3rem; }
       .approach p { font-size: 1.4rem; }
       .blog h2 { font-size: 3rem; }
+      .units h2 { font-size: 3rem; }
+      .units .subtitle { font-size: 1.25rem; }
       .blog .subtitle { font-size: 1.25rem; }
       .contact h2 { font-size: 3rem; }
       .contact .subtitle { font-size: 1.25rem; }
@@ -936,6 +992,7 @@
       .stat .number { font-size: 2.6rem; }
       .stat { padding: 2rem 1.25rem; }
       .cards { grid-template-columns: 1fr; }
+      .unit-grid { grid-template-columns: 1fr; }
       .approach p { font-size: 1.05rem; }
       .blog-grid { grid-template-columns: 1fr; max-width: 400px; }
       .contact-row { grid-template-columns: 1fr; }
@@ -952,40 +1009,18 @@
       .impact { padding: 3.5rem 0; }
       .process { padding: 3.5rem 0; }
       .values { padding: 3.5rem 0; }
+      .units { padding: 3.5rem 0; }
       .approach { padding: 4rem 0; }
       .blog { padding: 5rem 0; }
       .contact { padding: 5rem 0; }
     }
   </style>
+  <link rel="stylesheet" href="{{ '/assets/css/site-nav.css' | relative_url }}">
 </head>
 <body>
 
   <!-- Nav -->
-  <nav class="nav">
-    <a href="{{ '/' | relative_url }}"><img src="{{ '/assets/images/lpg-logo.svg' | relative_url }}" alt="Liberty Power Gardens"></a>
-    <span class="nav-brand"></span>
-    <div class="nav-links">
-      <a href="#impact">The Problem</a>
-      <a href="#process">How It Works</a>
-      <a href="#values">What We Deliver</a>
-      <a href="#approach">Our Approach</a>
-      <a href="{{ '/blog/' | relative_url }}">Blog</a>
-      <a href="#contact">Contact</a>
-    </div>
-    <button class="hamburger" aria-label="Menu" onclick="toggleMenu()">
-      <span></span><span></span><span></span>
-    </button>
-  </nav>
-
-  <div class="mobile-overlay" onclick="toggleMenu()"></div>
-  <div class="mobile-menu">
-    <a href="#impact" onclick="toggleMenu()">The Problem</a>
-    <a href="#process" onclick="toggleMenu()">How It Works</a>
-    <a href="#values" onclick="toggleMenu()">What We Deliver</a>
-    <a href="#approach" onclick="toggleMenu()">Our Approach</a>
-    <a href="{{ '/blog/' | relative_url }}">Blog</a>
-    <a href="#contact" onclick="toggleMenu()">Contact</a>
-  </div>
+  {% include site-nav.html %}
 
   <!-- Hero -->
   <section class="hero">
@@ -1029,7 +1064,7 @@
   <section class="process fade-section" id="process">
     <div class="container">
       <h2>How It Works</h2>
-      <p class="subtitle">From food waste to clean energy, potable water, and fertile soil — all within your neighborhood.</p>
+      <p class="subtitle">From food waste to clean energy, reusable water, and fertile soil — all within your neighborhood.</p>
 
       <div class="flow" role="img" aria-label="Process flow: food waste becomes clean energy, fertile soil, and clean water">
         <div class="flow-intake" aria-hidden="true">
@@ -1096,7 +1131,7 @@
             <span class="flow-icon" aria-hidden="true">&#9889;</span>
             <span class="flow-label">Output</span>
             <h3>Clean Energy</h3>
-            <p>Local grid &amp; heating</p>
+            <p>On-site power &amp; heat</p>
           </div>
 
           <div class="flow-connector flow-inter-output" aria-hidden="true">
@@ -1122,7 +1157,7 @@
             <span class="flow-icon" aria-hidden="true">&#128167;</span>
             <span class="flow-label">Output</span>
             <h3>Clean Water</h3>
-            <p>Potable &amp; fertilizer</p>
+            <p>Irrigation &amp; fertilizer</p>
           </div>
         </div>
 
@@ -1140,19 +1175,51 @@
         <div class="card">
           <h3>Divert Food Waste</h3>
           <p>We keep food waste out of landfills through onsite community-scale processing, turning a burden into a resource.</p>
+          <a class="card-link" href="{{ '/solutions/waste-diversion/' | relative_url }}">Waste diversion &rarr;</a>
         </div>
         <div class="card">
           <h3>Reduce Emissions</h3>
           <p>Onsite processing eliminates vehicle emissions from waste hauling. Captured methane is repurposed instead of released.</p>
+          <a class="card-link" href="{{ '/solutions/waste-diversion/' | relative_url }}">Waste diversion &rarr;</a>
         </div>
         <div class="card">
           <h3>Lower Utility Bills</h3>
-          <p>Harvested biogas powers onsite generators that provide electricity and heat back into the surrounding neighborhood.</p>
+          <p>Harvested biogas powers an onsite generator that supplies electricity and heat to the site it serves — off-grid, with no utility hookup.</p>
+          <a class="card-link" href="{{ '/solutions/distributed-power/' | relative_url }}">Distributed power &rarr;</a>
         </div>
         <div class="card">
           <h3>Energy Independence</h3>
           <p>Renewable energy generated locally means communities are less dependent on centralized infrastructure and volatile energy markets.</p>
+          <a class="card-link" href="{{ '/solutions/distributed-power/' | relative_url }}">Distributed power &rarr;</a>
         </div>
+        <div class="card">
+          <h3>Grow Food Locally</h3>
+          <p>Nutrients recovered from food waste become soil amendment and liquid fertilizer for the community gardens and farms next door.</p>
+          <a class="card-link" href="{{ '/solutions/food-security/' | relative_url }}">Food security &amp; sustainability &rarr;</a>
+        </div>
+        <div class="card">
+          <h3>Put Water Back to Work</h3>
+          <p>Food waste is mostly water. We recover it for irrigation as standard, and to drinking quality with our filtration add-on.</p>
+          <a class="card-link" href="{{ '/solutions/water-security/' | relative_url }}">Water security &amp; sustainability &rarr;</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Unit configurations -->
+  <section class="units fade-section" id="units">
+    <div class="container">
+      <h2>Choose Your Configuration</h2>
+      <p class="subtitle">Containerized, modular, and installed on-site, sized to a single building or a whole neighborhood.</p>
+      <div class="unit-grid">
+        {% for unit in site.data.navigation.units %}
+        <a class="unit-card" href="{{ unit.url | relative_url }}">
+          <span class="unit-icon" aria-hidden="true">{{ unit.icon }}</span>
+          <h3>{{ unit.title }}</h3>
+          <p>{{ unit.blurb }}</p>
+          <span class="card-link">See the {{ unit.title | remove: " Garden" }} &rarr;</span>
+        </a>
+        {% endfor %}
       </div>
     </div>
   </section>
@@ -1161,7 +1228,7 @@
   <section class="approach fade-section" id="approach">
     <div class="container">
       <h2>Our Approach</h2>
-      <p>Unlike other food waste companies, our aim is <span class="accent">neighborhood-by-neighborhood beautifying</span>. Our sites become community gardens that pump potable water and renewable resources back into the local ecosystems they serve.</p>
+      <p>Unlike other food waste companies, our aim is <span class="accent">neighborhood-by-neighborhood beautifying</span>. Our sites become community gardens that return clean water, fertile soil, and renewable energy to the local ecosystems they serve.</p>
     </div>
   </section>
 

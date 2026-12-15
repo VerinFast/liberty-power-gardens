@@ -18,6 +18,8 @@ bundle exec jekyll build      # Build static site to _site/
 
 - **`_layouts/landing.html`** — Custom standalone landing page layout with embedded CSS (does not use Minima theme styles)
 - **`index.html`** — Landing page entry point (uses `layout: landing`)
+- **`_layouts/detail.html`** — Shared layout for the unit pages (`units/`) and value-proposition pages (`solutions/`); styles in `assets/css/detail.scss`
+- **`_includes/site-nav.html`** — Nav + mobile menu used by every layout; Units/Solutions menu items come from `_data/navigation.yml` (dropdown styles in `assets/css/site-nav.scss`)
 - **`_config.yml`** — Site title, description, build settings
 - **`assets/images/`** — Logo SVG and image assets
 - **`_site/`** — Generated output (gitignored, do not edit)
@@ -26,3 +28,10 @@ bundle exec jekyll build      # Build static site to _site/
 - `#f9e15e` — Flame yellow (accent)
 - `#7FB2A5` — Teal green (primary)
 - `#a5afa6` — Gray (borders, muted text)
+
+### Content rules for unit and solution pages
+- Performance numbers are preliminary **design targets** and must be labeled as such.
+- Units are **off-grid**: power and heat are used on-site. Never claim grid export.
+- Water is **irrigation-grade as standard**; drinking-quality only with the filtration add-on.
+- Keep digester internals generic (patent pending) and don't name equipment vendors.
+- Unit configurations are **20'** and **40' + 40'** (two containers, one system); there is no standalone 40'.

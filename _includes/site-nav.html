@@ -1,0 +1,75 @@
+{%- comment -%}
+  Site-wide nav + mobile slide-out. Shared by every layout. Base nav styles
+  (.nav, .hamburger, .mobile-menu) live in each layout; the dropdown styles
+  live in assets/css/site-nav.scss. Menu items come from _data/navigation.yml.
+{%- endcomment -%}
+{%- assign home = '/' | relative_url -%}
+  <nav class="nav">
+    <a href="{{ home }}"><img src="{{ '/assets/images/lpg-logo.svg' | relative_url }}" alt="Liberty Power Gardens"></a>
+    <span class="nav-brand"></span>
+    <div class="nav-links">
+      <a href="{{ home }}#impact">The Problem</a>
+      <a href="{{ home }}#process">How It Works</a>
+      <div class="nav-dropdown">
+        <button class="nav-dropdown-toggle" aria-haspopup="true" aria-expanded="false">Units</button>
+        <div class="nav-dropdown-menu">
+          {%- for item in site.data.navigation.units %}
+          <a href="{{ item.url | relative_url }}"><span class="nav-dropdown-icon" aria-hidden="true">{{ item.icon }}</span><span><strong>{{ item.title }}</strong><small>{{ item.blurb }}</small></span></a>
+          {%- endfor %}
+        </div>
+      </div>
+      <div class="nav-dropdown">
+        <button class="nav-dropdown-toggle" aria-haspopup="true" aria-expanded="false">Solutions</button>
+        <div class="nav-dropdown-menu">
+          {%- for item in site.data.navigation.solutions %}
+          <a href="{{ item.url | relative_url }}"><span class="nav-dropdown-icon" aria-hidden="true">{{ item.icon }}</span><span><strong>{{ item.title }}</strong><small>{{ item.blurb }}</small></span></a>
+          {%- endfor %}
+        </div>
+      </div>
+      <a href="{{ home }}#approach">Our Approach</a>
+      <a href="{{ '/blog/' | relative_url }}">Blog</a>
+      <a href="{{ home }}#contact">Contact</a>
+    </div>
+    <button class="hamburger" aria-label="Menu" onclick="toggleMenu()">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <div class="mobile-overlay" onclick="toggleMenu()"></div>
+  <div class="mobile-menu">
+    <a href="{{ home }}#impact" onclick="toggleMenu()">The Problem</a>
+    <a href="{{ home }}#process" onclick="toggleMenu()">How It Works</a>
+    <p class="mobile-menu-heading">Units</p>
+    {%- for item in site.data.navigation.units %}
+    <a class="mobile-menu-sub" href="{{ item.url | relative_url }}">{{ item.title }}</a>
+    {%- endfor %}
+    <p class="mobile-menu-heading">Solutions</p>
+    {%- for item in site.data.navigation.solutions %}
+    <a class="mobile-menu-sub" href="{{ item.url | relative_url }}">{{ item.title }}</a>
+    {%- endfor %}
+    <a href="{{ home }}#approach" onclick="toggleMenu()">Our Approach</a>
+    <a href="{{ '/blog/' | relative_url }}">Blog</a>
+    <a href="{{ home }}#contact" onclick="toggleMenu()">Contact</a>
+  </div>
+
+  <script>
+    // Click/keyboard support for the desktop dropdowns (hover is CSS-only).
+    document.querySelectorAll('.nav-dropdown-toggle').forEach(function (btn) {
+      btn.addEventListener('click', function (e) {
+        e.stopPropagation();
+        var open = btn.parentElement.classList.toggle('open');
+        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        document.querySelectorAll('.nav-dropdown').forEach(function (d) {
+          if (d !== btn.parentElement) { d.classList.remove('open'); d.querySelector('button').setAttribute('aria-expanded', 'false'); }
+        });
+      });
+    });
+    document.addEventListener('click', function () {
+      document.querySelectorAll('.nav-dropdown.open').forEach(function (d) {
+        d.classList.remove('open'); d.querySelector('button').setAttribute('aria-expanded', 'false');
+      });
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') document.dispatchEvent(new Event('click'));
+    });
+  </script>

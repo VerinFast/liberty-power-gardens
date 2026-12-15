@@ -1,0 +1,436 @@
+---
+# Styles for _layouts/detail.html (unit + solution pages). Palette and type
+# match _layouts/landing.html.
+---
+
+$flame: #f9e15e;
+$teal: #7FB2A5;
+$teal-dark: #5a9485;
+$gray: #a5afa6;
+$dark: #1a1a1a;
+$light: #f5f5f5;
+$white: #ffffff;
+
+@mixin desktop { @media (min-width: 1024px) { @content; } }
+@mixin tablet  { @media (max-width: 768px)  { @content; } }
+@mixin phone   { @media (max-width: 480px)  { @content; } }
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: $dark;
+  line-height: 1.6;
+  background: $white;
+  overflow-x: hidden;
+}
+
+h1, h2 { font-family: 'DM Serif Display', serif; font-weight: 400; }
+
+.container { max-width: 1200px; margin: 0 auto; padding: 0 2rem; }
+
+// ---------- Nav (same look as landing.html) ----------
+.nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+  padding: 0.75rem 2rem;
+  display: flex; align-items: center; gap: 0.75rem;
+
+  img { width: 48px; height: 48px; }
+  .nav-brand { margin-right: auto; }
+}
+
+.nav-links {
+  display: flex; gap: 1.75rem; align-items: center;
+  > a {
+    text-decoration: none; color: $dark;
+    font-size: 0.85rem; font-weight: 500;
+    opacity: 0.7; transition: opacity 0.2s;
+    &:hover { opacity: 1; }
+  }
+}
+
+.hamburger {
+  display: none; background: none; border: none; cursor: pointer;
+  padding: 0.5rem; z-index: 201;
+  span { display: block; width: 22px; height: 2px; background: $dark; margin: 5px 0; transition: transform 0.3s, opacity 0.3s; }
+  &.active span:nth-child(1) { transform: rotate(45deg) translate(5px, 5px); }
+  &.active span:nth-child(2) { opacity: 0; }
+  &.active span:nth-child(3) { transform: rotate(-45deg) translate(5px, -5px); }
+}
+
+.mobile-overlay {
+  display: none; position: fixed; inset: 0;
+  background: rgba(0, 0, 0, 0.4); z-index: 199;
+  opacity: 0; transition: opacity 0.3s;
+  &.active { opacity: 1; }
+}
+
+.mobile-menu {
+  display: none; position: fixed; top: 0; right: -280px;
+  width: 280px; height: 100%; background: $white; z-index: 200;
+  padding: 5rem 2rem 2rem; transition: right 0.3s ease;
+  box-shadow: -4px 0 20px rgba(0, 0, 0, 0.1);
+  &.active { right: 0; }
+  a {
+    display: block; text-decoration: none; color: $dark;
+    font-size: 1.1rem; font-weight: 600;
+    padding: 0.75rem 0; border-bottom: 1px solid #eee;
+    transition: color 0.2s;
+    &:hover { color: $teal; }
+  }
+}
+
+// ---------- Hero ----------
+.detail-hero {
+  position: relative;
+  overflow: hidden;
+  background: $dark;
+  color: $white;
+  padding: 9rem 2rem 5rem;
+
+  &::before,
+  &::after {
+    content: '';
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(90px);
+    opacity: 0.28;
+    animation: float 12s ease-in-out infinite;
+  }
+  &::before { width: 520px; height: 520px; background: $teal; top: -20%; right: -8%; }
+  &::after  { width: 380px; height: 380px; background: $flame; bottom: -25%; left: -6%; animation-delay: -6s; }
+
+  > .container {
+    position: relative; z-index: 1;
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 3rem;
+    align-items: center;
+  }
+
+  &.no-art > .container { grid-template-columns: 1fr; max-width: 900px; text-align: center; }
+  &.no-art .lede { margin-left: auto; margin-right: auto; }
+}
+
+@keyframes float {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33% { transform: translate(30px, -20px) scale(1.05); }
+  66% { transform: translate(-20px, 15px) scale(0.95); }
+}
+
+.eyebrow {
+  font-size: 0.85rem; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 0.16em;
+  color: $flame; margin-bottom: 1rem;
+}
+
+.detail-hero h1 {
+  font-size: 3.2rem; line-height: 1.08; letter-spacing: -0.01em;
+  margin-bottom: 1.25rem;
+  @include desktop { font-size: 4rem; }
+  @include tablet  { font-size: 2.4rem; }
+  @include phone   { font-size: 2rem; }
+}
+
+.detail-hero .lede {
+  font-size: 1.2rem; line-height: 1.7;
+  color: rgba(255, 255, 255, 0.85);
+  max-width: 620px;
+  @include desktop { font-size: 1.35rem; }
+}
+
+.hero-icon {
+  display: block; font-size: 3.5rem; line-height: 1; margin-bottom: 1.25rem;
+}
+
+.hero-actions { margin-top: 2rem; display: flex; gap: 1rem; flex-wrap: wrap; }
+.detail-hero.no-art .hero-actions { justify-content: center; }
+
+.btn {
+  display: inline-block;
+  padding: 0.85rem 1.75rem;
+  border-radius: 8px;
+  font-weight: 600; font-size: 1rem;
+  text-decoration: none;
+  transition: background 0.2s, color 0.2s, border-color 0.2s;
+}
+.btn-primary { background: $teal; color: $white; &:hover { background: $teal-dark; } }
+.btn-ghost {
+  border: 2px solid rgba(255, 255, 255, 0.35); color: $white;
+  &:hover { border-color: $flame; color: $flame; }
+}
+
+.hero-art svg { width: 100%; height: auto; display: block; }
+
+// ---------- Key figures ----------
+.figures {
+  position: relative;
+  z-index: 1;
+  padding-top: 4rem;
+  .container { display: block; }
+}
+
+.figure-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.25rem;
+  @include tablet { grid-template-columns: 1fr 1fr; }
+  @include phone  { grid-template-columns: 1fr; }
+}
+
+.figure {
+  text-align: center;
+  background: linear-gradient(145deg, rgba($teal, 0.15), rgba(255, 255, 255, 0.04));
+  border: 1px solid rgba($teal, 0.25);
+  border-radius: 16px;
+  padding: 2rem 1.25rem;
+  position: relative;
+  overflow: hidden;
+
+  &::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+    background: linear-gradient(90deg, $teal, $flame);
+  }
+
+  .number {
+    display: block; font-size: 2.5rem; font-weight: 800; line-height: 1.1;
+    color: $flame; letter-spacing: -0.02em; white-space: nowrap;
+    @include desktop { font-size: 2.9rem; }
+  }
+  .label { display: block; margin-top: 0.6rem; font-size: 1rem; opacity: 0.8; line-height: 1.5; }
+}
+
+.figures-note {
+  margin-top: 1.5rem; text-align: center;
+  font-size: 0.85rem; color: $gray; font-style: italic;
+}
+
+// ---------- Content sections ----------
+.section { padding: 5.5rem 2rem; }
+.section-alt { background: $light; }
+.section-dark {
+  background: $dark; color: $white;
+  .section-intro { color: rgba(255, 255, 255, 0.75); }
+  .feature { background: rgba(255, 255, 255, 0.05); border-color: rgba($teal, 0.3); }
+  .feature p { color: rgba(255, 255, 255, 0.75); }
+}
+
+.section h2 {
+  font-size: 2.2rem; line-height: 1.2; letter-spacing: -0.01em; margin-bottom: 1rem;
+  @include desktop { font-size: 2.8rem; }
+}
+
+.section-intro {
+  font-size: 1.15rem; color: #555; max-width: 760px; margin-bottom: 2.75rem;
+  @include desktop { font-size: 1.25rem; }
+}
+
+.center { text-align: center; }
+.center .section-intro { margin-left: auto; margin-right: auto; }
+
+.prose {
+  max-width: 760px;
+  p { font-size: 1.1rem; line-height: 1.8; color: #444; margin-bottom: 1.25rem; }
+  strong { color: $dark; }
+}
+
+.split {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: start;
+  @include tablet { grid-template-columns: 1fr; gap: 2rem; }
+}
+
+.feature-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem;
+  &.two { grid-template-columns: 1fr 1fr; }
+  @include tablet { grid-template-columns: 1fr !important; }
+}
+
+.feature {
+  background: $white;
+  border-radius: 12px;
+  padding: 1.75rem;
+  border-left: 4px solid $teal;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+
+  .feature-icon { display: block; font-size: 1.8rem; line-height: 1; margin-bottom: 0.75rem; }
+  h3 { font-size: 1.15rem; font-weight: 700; margin-bottom: 0.4rem; @include desktop { font-size: 1.25rem; } }
+  p { font-size: 0.98rem; color: #666; line-height: 1.6; @include desktop { font-size: 1.05rem; } }
+}
+
+.feature-flame { border-left-color: $flame; }
+
+// Two-container explainer on the 40'+40' page.
+.container-pair {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem;
+  @include tablet { grid-template-columns: 1fr; }
+}
+
+.container-card {
+  border-radius: 18px; padding: 2rem;
+  border: 2px solid rgba($teal, 0.45);
+  background: $white;
+
+  .tag {
+    display: inline-block; font-size: 0.72rem; font-weight: 700;
+    letter-spacing: 0.18em; text-transform: uppercase;
+    padding: 0.3rem 0.7rem; border-radius: 999px;
+    background: rgba($teal, 0.15); color: $teal-dark; margin-bottom: 0.9rem;
+  }
+  h3 { font-size: 1.4rem; margin-bottom: 0.6rem; }
+  p { color: #555; margin-bottom: 1rem; }
+  ul { list-style: none; }
+  li {
+    padding: 0.45rem 0 0.45rem 1.6rem; position: relative; color: #444;
+    border-top: 1px solid #eee;
+    &::before { content: '→'; position: absolute; left: 0; color: $teal; font-weight: 700; }
+  }
+}
+
+// Spec table.
+.spec-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: $white;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+
+  th, td { text-align: left; padding: 1rem 1.25rem; border-bottom: 1px solid #eee; vertical-align: top; }
+  th { width: 38%; font-weight: 600; color: #555; background: #fafafa; }
+  a { color: $teal-dark; font-weight: 600; }
+  tr:last-child th, tr:last-child td { border-bottom: none; }
+  @include phone { th, td { display: block; width: 100%; } th { border-bottom: none; padding-bottom: 0.25rem; } }
+}
+
+// Chip lists (feedstocks, add-ons).
+.chips {
+  display: flex; flex-wrap: wrap; gap: 0.6rem; list-style: none;
+  li {
+    padding: 0.5rem 1rem; border-radius: 999px;
+    background: rgba($teal, 0.12); color: $dark; font-weight: 500; font-size: 0.95rem;
+  }
+  &.muted li { background: #eee; color: #777; text-decoration: line-through; text-decoration-color: rgba(0, 0, 0, 0.25); }
+}
+
+.list-label {
+  font-size: 0.75rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase;
+  color: $teal-dark; margin: 1.5rem 0 0.75rem;
+  &:first-child { margin-top: 0; }
+}
+
+.callout {
+  border-radius: 16px;
+  padding: 2rem 2.25rem;
+  background: linear-gradient(135deg, rgba($teal, 0.18), rgba($flame, 0.18));
+  font-size: 1.15rem; line-height: 1.7;
+  strong { color: $teal-dark; }
+}
+
+.footnote { margin-top: 1.5rem; font-size: 0.85rem; color: #888; font-style: italic; }
+
+// Numbered steps.
+.steps {
+  counter-reset: step; list-style: none;
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.25rem;
+  @include tablet { grid-template-columns: 1fr 1fr; }
+  @include phone  { grid-template-columns: 1fr; }
+
+  li {
+    counter-increment: step; position: relative;
+    background: $white; border-radius: 12px; padding: 1.75rem 1.5rem 1.5rem;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+    &::before {
+      content: counter(step);
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 2rem; height: 2rem; border-radius: 50%;
+      background: $flame; font-weight: 800; margin-bottom: 0.75rem;
+    }
+    h3 { font-size: 1.1rem; margin-bottom: 0.35rem; }
+    p { font-size: 0.95rem; color: #666; }
+  }
+}
+
+// ---------- Cross-links ----------
+.crosslinks { padding: 5rem 2rem; background: $light; }
+
+.link-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 300px)); gap: 1.25rem;
+  justify-content: center;
+}
+
+.link-card {
+  display: block; text-decoration: none; color: inherit;
+  background: $white; border-radius: 12px; padding: 1.5rem;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
+  transition: transform 0.2s, box-shadow 0.2s;
+  &:hover { transform: translateY(-3px); box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1); }
+
+  .link-icon { font-size: 1.6rem; display: block; margin-bottom: 0.6rem; }
+  h3 { font-size: 1.1rem; margin-bottom: 0.3rem; }
+  p { font-size: 0.92rem; color: #666; }
+  .more { display: inline-block; margin-top: 0.75rem; color: $teal-dark; font-weight: 600; font-size: 0.9rem; }
+}
+
+.crosslinks h2 { font-size: 2rem; margin-bottom: 1.75rem; text-align: center; @include desktop { font-size: 2.4rem; } }
+.crosslinks + .crosslinks { padding-top: 0; }
+
+// ---------- Reading list ----------
+.reading { padding: 5rem 2rem; }
+.reading h2 { font-size: 2rem; margin-bottom: 0.5rem; @include desktop { font-size: 2.4rem; } }
+.reading .section-intro { margin-bottom: 2rem; }
+
+.reading-list { list-style: none; border-top: 1px solid #eee; }
+.reading-list a {
+  display: flex; justify-content: space-between; gap: 1.5rem; align-items: baseline;
+  padding: 1.1rem 0; border-bottom: 1px solid #eee;
+  text-decoration: none; color: $dark;
+  &:hover h3 { color: $teal-dark; }
+  h3 { font-size: 1.05rem; font-weight: 600; transition: color 0.2s; }
+  span { font-size: 0.8rem; color: $gray; text-transform: uppercase; letter-spacing: 0.04em; white-space: nowrap; }
+  @include phone { flex-direction: column; gap: 0.25rem; }
+}
+
+// ---------- CTA ----------
+.cta {
+  background: $dark; color: $white; text-align: center;
+  padding: 5.5rem 2rem;
+  h2 { font-size: 2.4rem; margin-bottom: 1rem; @include desktop { font-size: 3rem; } }
+  p { color: rgba(255, 255, 255, 0.8); font-size: 1.15rem; max-width: 640px; margin: 0 auto 2rem; }
+}
+
+footer {
+  background: #111; color: $gray; text-align: center;
+  padding: 2.5rem 2rem; font-size: 0.85rem;
+  .name { color: $flame; font-weight: 700; font-size: 1rem; margin-bottom: 0.25rem; }
+}
+
+// ---------- Motion ----------
+.fade-section { opacity: 0; transform: translateY(30px); transition: opacity 0.7s ease, transform 0.7s ease; }
+.fade-section.visible { opacity: 1; transform: translateY(0); }
+
+@media (prefers-reduced-motion: reduce) {
+  .detail-hero::before, .detail-hero::after { animation: none; }
+  .fade-section { opacity: 1; transform: none; transition: none; }
+}
+
+// ---------- Responsive ----------
+@include tablet {
+  .detail-hero { padding: 7.5rem 1.5rem 3.5rem; }
+  .detail-hero > .container { grid-template-columns: 1fr; gap: 2rem; }
+  .nav-links { display: none; }
+  .hamburger { display: block; }
+  .mobile-menu, .mobile-overlay { display: block; }
+  .section { padding: 4rem 0; }
+  .figures { padding-top: 3rem; }
+  .crosslinks, .reading, .cta { padding: 4rem 0; }
+}
+
+@include phone {
+  .container { padding: 0 1.25rem; }
+  .nav { padding: 0.75rem 1.25rem; }
+}
